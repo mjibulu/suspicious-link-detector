@@ -52,9 +52,11 @@ export function App() {
           <summary>How to use this tool</summary>
           <div className="information-content">
             <ol>
-            <li>{"Paste the complete link you want to inspect."}</li>
-            <li>{"Review the normalized address, hostname, destinations, and highlighted indicators."}</li>
-            <li>{"Use the findings together with the source and context of the message before deciding what to do."}</li>
+            <li>{"Paste a complete link or hostname, or load one of the included examples."}</li>
+            <li>{"Confirm the normalized address and read the true hostname from right to left."}</li>
+            <li>{"Review credentials, protocol, port, path, query, Unicode or punycode form, and the structural warning score."}</li>
+            <li>{"Inspect every highlighted finding and any nested or redirect destination without opening it."}</li>
+            <li>{"Copy the relevant address details and use them with the source and context of the message before deciding what to do."}</li>
             </ol>
           </div>
         </details>

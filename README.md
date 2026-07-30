@@ -4,15 +4,25 @@ Inspect a pasted URL without opening it and review its real host, encoding, redi
 
 ## Features
 
-- Normalized URL and true-hostname inspection
-- Unicode and ASCII or punycode hostname forms
-- Credential, unusual-port, risky-protocol, and encoding checks
-- Nested destination and redirect-parameter detection
-- Explainable lookalike-domain indicators
+- Accepts complete links or hostnames and normalizes the address for inspection
+- Separates scheme, credentials, hostname, port, path, query, and fragment details
+- Displays both Unicode and ASCII or punycode hostname forms
+- Checks for embedded credentials, unusual ports, risky protocols, excessive encoding, and confusing host structure
+- Finds nested URLs and common redirect parameters without following them
+- Explainable lookalike-domain indicators with a structural warning score
+- Copyable normalized addresses, hostnames, and nested destinations plus a hostname-reading guide
 
 ## Screenshot
 
 ![Suspicious Link Detector interface](./public/tool-preview.webp)
+
+## How to use
+
+1. Paste a complete link or hostname, or load one of the included examples.
+2. Confirm the normalized address and read the true hostname from right to left.
+3. Review credentials, protocol, port, path, query, Unicode or punycode form, and the structural warning score.
+4. Inspect every highlighted finding and any nested or redirect destination without opening it.
+5. Copy the relevant address details and use them with the source and context of the message before deciding what to do.
 
 ## Browser support and limitations
 
