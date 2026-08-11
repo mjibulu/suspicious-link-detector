@@ -16,9 +16,9 @@ describe("Suspicious Link Detector", () => {
 
     expect(screen.getByText("High caution")).toBeInTheDocument();
     expect(screen.getByText("198.51.100.8")).toBeInTheDocument();
-    expect(screen.getByText("Credentials before the hostname")).toBeInTheDocument();
-    expect(screen.getByText("Unusual network port")).toBeInTheDocument();
-    expect(screen.getByText("Possible nested destinations")).toBeInTheDocument();
+    expect(screen.getByText("Credentials before hostname")).toBeInTheDocument();
+    expect(screen.getByText("Unusual port")).toBeInTheDocument();
+    expect(screen.getByText("Embedded links")).toBeInTheDocument();
     expect(screen.getByText("https://example.net/signin")).toBeInTheDocument();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -32,11 +32,9 @@ describe("Suspicious Link Detector", () => {
       "example.com",
     );
     expect(screen.getByText("No obvious flags")).toBeInTheDocument();
-    expect(
-      screen.getByText("HTTPS assumed because no scheme was entered"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("HTTPS assumed")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Clear" }));
-    expect(screen.getByText("Read a hostname from right to left")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Link or hostname" })).toHaveValue("");
   });
 });

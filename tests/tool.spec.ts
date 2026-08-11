@@ -18,8 +18,8 @@ test("inspection reveals a disguised destination without navigating", async ({
     );
 
   await expect(page.getByText("High caution")).toBeVisible();
-  await expect(page.getByText("Credentials before the hostname")).toBeVisible();
-  await expect(page.getByText("Unusual network port")).toBeVisible();
+  await expect(page.getByText("Credentials before hostname")).toBeVisible();
+  await expect(page.getByText("Unusual port")).toBeVisible();
   await expect(
     page.getByText("https://example.net/signin", { exact: true }),
   ).toBeVisible();

@@ -89,12 +89,22 @@ export function hostnameToUnicode(hostname: string): string {
 }
 
 export type LinkRiskLevel = "info" | "caution" | "danger";
+export type LinkInspectionErrorCode = "empty" | "too_long" | "invalid";
+
+export class LinkInspectionError extends Error {
+  readonly code: LinkInspectionErrorCode;
+
+  constructor(code: LinkInspectionErrorCode) {
+    super(code);
+    this.name = "LinkInspectionError";
+    this.code = code;
+  }
+}
 
 export interface LinkFinding {
   code: string;
   level: LinkRiskLevel;
-  title: string;
-  detail: string;
+  values: Readonly<Record<string, string>>;
 }
 
 export interface LinkInspection {
@@ -128,28 +138,22 @@ function safelyDecode(value: string, rounds = 3) {
 
 export function inspectSuspiciousLink(input: string): LinkInspection {
   const trimmed = input.trim();
-  if (!trimmed || trimmed.length > 8_192) {
-    throw new Error(
-      trimmed
-        ? "The link is too long to inspect safely."
-        : "Paste a link to inspect.",
-    );
-  }
+  if (!trimmed) throw new LinkInspectionError("empty");
+  if (trimmed.length > 8_192) throw new LinkInspectionError("too_long");
   const hasScheme = /^[a-z][a-z0-9+.-]*:/iu.test(trimmed);
   let url: URL;
   try {
     url = new URL(hasScheme ? trimmed : `https://${trimmed}`);
   } catch {
-    throw new Error("Enter a complete, valid link or hostname.");
+    throw new LinkInspectionError("invalid");
   }
 
   const findings: LinkFinding[] = [];
   const add = (
     code: string,
     level: LinkRiskLevel,
-    title: string,
-    detail: string,
-  ) => findings.push({ code, level, title, detail });
+    values: Readonly<Record<string, string>> = {},
+  ) => findings.push({ code, level, values });
   const protocol = url.protocol.toLowerCase();
   const hostnameAscii = url.hostname.toLowerCase();
   const hostnameUnicode = hostnameToUnicode(hostnameAscii);
@@ -158,31 +162,25 @@ export function inspectSuspiciousLink(input: string): LinkInspection {
     add(
       "risky_protocol",
       "danger",
-      "Risky or unusual protocol",
-      `The link uses ${protocol || "an unknown protocol"} instead of HTTP or HTTPS.`,
+      { protocol },
     );
   } else if (protocol === "http:") {
     add(
       "unencrypted_http",
       "caution",
-      "Unencrypted HTTP",
-      "Traffic to this link would not be protected by HTTPS.",
     );
   }
   if (url.username || url.password) {
     add(
       "embedded_credentials",
       "danger",
-      "Credentials before the hostname",
-      "Text before @ can make a different hostname look trustworthy.",
     );
   }
   if (hostnameAscii.includes("xn--")) {
     add(
       "punycode",
       "caution",
-      "Internationalized hostname",
-      `The ASCII hostname decodes to ${hostnameUnicode}. Check every character carefully.`,
+      { hostname: hostnameUnicode },
     );
   }
   const scripts = new Set<string>();
@@ -193,16 +191,14 @@ export function inspectSuspiciousLink(input: string): LinkInspection {
     add(
       "mixed_scripts",
       "danger",
-      "Mixed writing systems",
-      `The hostname mixes ${[...scripts].join(", ")} characters, which can conceal lookalikes.`,
+      { scripts: [...scripts].map((script) => script.toLowerCase()).join(",") },
     );
   }
   if (url.port && !["80", "443"].includes(url.port)) {
     add(
       "unusual_port",
       "caution",
-      "Unusual network port",
-      `The link explicitly uses port ${url.port}.`,
+      { port: url.port },
     );
   }
   if (
@@ -212,8 +208,6 @@ export function inspectSuspiciousLink(input: string): LinkInspection {
     add(
       "ip_hostname",
       "caution",
-      "IP address instead of a domain",
-      "The destination is identified by an IP address rather than a recognizable domain.",
     );
   }
   const labels = hostnameAscii.split(".");
@@ -221,24 +215,18 @@ export function inspectSuspiciousLink(input: string): LinkInspection {
     add(
       "many_subdomains",
       "caution",
-      "Many hostname levels",
-      "The hostname has an unusually deep subdomain chain. Read it from right to left.",
     );
   }
   if (hostnameAscii.length > 100 || labels.some((label) => label.length > 40)) {
     add(
       "long_hostname",
       "caution",
-      "Unusually long hostname",
-      "Long labels can hide the registrable part of a domain.",
     );
   }
   if (trimmed.length > 2_000) {
     add(
       "long_url",
       "caution",
-      "Very long link",
-      "The full link is long enough to conceal important destination details.",
     );
   }
   const decoded = safelyDecode(url.href);
@@ -249,8 +237,6 @@ export function inspectSuspiciousLink(input: string): LinkInspection {
     add(
       "excessive_encoding",
       "caution",
-      "Heavy URL encoding",
-      "Repeated or excessive percent-encoding can obscure the actual destination.",
     );
   }
 
@@ -265,8 +251,7 @@ export function inspectSuspiciousLink(input: string): LinkInspection {
       add(
         "redirect_parameter",
         "caution",
-        "Redirect-style parameter",
-        `The “${name}” parameter may send the browser to another destination.`,
+        { parameter: name },
       );
     }
   }
@@ -277,24 +262,18 @@ export function inspectSuspiciousLink(input: string): LinkInspection {
     add(
       "nested_url",
       "caution",
-      "Another link is embedded",
-      "The outer link contains one or more possible destination URLs.",
     );
   }
   if (url.hash && /(?:access_token|token|code|password)=/iu.test(url.hash)) {
     add(
       "sensitive_fragment",
       "danger",
-      "Sensitive-looking fragment",
-      "The part after # contains a credential-like parameter.",
     );
   }
   if (!findings.length) {
     add(
       "no_obvious_flags",
       "info",
-      "No obvious structural warning signs",
-      "This only means the link structure looks ordinary; it does not prove the destination is safe.",
     );
   }
   const score = Math.min(

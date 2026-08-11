@@ -1,0 +1,140 @@
+{
+  "tools": {
+    "privacy": {
+      "suspicious-link-detector": {
+        "tool": {
+          "errors": {
+            "empty": "Paste a link.",
+            "too_long": "The link is too long.",
+            "invalid": "Enter a valid link or hostname.",
+            "failed": "Could not inspect this link."
+          },
+          "input": {
+            "heading": "Link checker",
+            "description": "",
+            "label": "Link or hostname",
+            "placeholder": "https://example.com/...",
+            "counter": "{count} / 8,192",
+            "examplesAria": "Examples",
+            "tryExample": "Examples",
+            "clear": "Clear"
+          },
+          "examples": {
+            "credentials": "Credentials",
+            "redirect": "Redirect",
+            "international": "International domain"
+          },
+          "severity": {
+            "high": "High caution",
+            "review": "Review",
+            "none": "No obvious flags"
+          },
+          "destination": {
+            "assessment": "Assessment",
+            "meterAria": "Warning score",
+            "heading": "Destination",
+            "hostname": "Hostname",
+            "copy": "Copy",
+            "punycode": "ASCII / punycode",
+            "protocol": "Protocol",
+            "assumedHttps": "HTTPS assumed",
+            "port": "Port",
+            "defaultPort": "Default",
+            "path": "Path and parameters",
+            "copyNormalized": "Copy link"
+          },
+          "findings": {
+            "heading": "Warnings",
+            "description": "",
+            "count": "{count, plural, one {# finding} other {# findings}}",
+            "dangerIcon": "!",
+            "cautionIcon": "?",
+            "infoIcon": "i",
+            "risky_protocol": {
+              "title": "Unusual protocol",
+              "detail": "Uses {protocol} instead of HTTP or HTTPS."
+            },
+            "unencrypted_http": {
+              "title": "Unencrypted HTTP",
+              "detail": "This link does not use HTTPS."
+            },
+            "embedded_credentials": {
+              "title": "Credentials before hostname",
+              "detail": "Text before @ can disguise the destination."
+            },
+            "punycode": {
+              "title": "Internationalized hostname",
+              "detail": "ASCII form: {hostname}"
+            },
+            "mixed_scripts": {
+              "title": "Mixed writing systems",
+              "detail": "Hostname contains {scripts} characters."
+            },
+            "unusual_port": {
+              "title": "Unusual port",
+              "detail": "Uses port {port}."
+            },
+            "ip_hostname": {
+              "title": "IP address",
+              "detail": "The destination uses an IP address instead of a domain."
+            },
+            "many_subdomains": {
+              "title": "Many subdomains",
+              "detail": "Check the hostname carefully."
+            },
+            "long_hostname": {
+              "title": "Long hostname",
+              "detail": "The domain may be difficult to read."
+            },
+            "long_url": {
+              "title": "Long URL",
+              "detail": "Important destination details may be hard to see."
+            },
+            "excessive_encoding": {
+              "title": "Heavy encoding",
+              "detail": "Encoded text may obscure parts of the URL."
+            },
+            "redirect_parameter": {
+              "title": "Redirect parameter",
+              "detail": "“{parameter}” may point to another destination."
+            },
+            "nested_url": {
+              "title": "Embedded link",
+              "detail": "Another possible URL appears inside this link."
+            },
+            "sensitive_fragment": {
+              "title": "Sensitive-looking fragment",
+              "detail": "The URL fragment contains credential-like data."
+            },
+            "no_obvious_flags": {
+              "title": "No obvious structural flags",
+              "detail": "This does not prove the destination is safe."
+            }
+          },
+          "scripts": {
+            "latin": "Latin",
+            "greek": "Greek",
+            "cyrillic": "Cyrillic"
+          },
+          "nested": {
+            "heading": "Embedded links",
+            "description": "",
+            "copy": "Copy"
+          },
+          "guide": {
+            "heading": "",
+            "aria": "Hostname example",
+            "login": "login",
+            "accounts": "accounts",
+            "domain": "example.com",
+            "body": ""
+          },
+          "callout": {
+            "heading": "",
+            "body": "Unexpected links should be verified through a trusted source."
+          }
+        }
+      }
+    }
+  }
+}
