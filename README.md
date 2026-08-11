@@ -1,43 +1,28 @@
-# Suspicious Link Detector
+# **TITLE**
 
-Inspect a pasted URL without opening it and review its real host, encoding, redirects, credentials, port, and lookalike-domain signals.
+**DESCRIPTION**
+
+[Features](#features) · [Usage](#usage) · [Run locally](#run-locally) · [Contributing](./.github/CONTRIBUTING.md) · [Licence](./LICENSE)
 
 ## Features
 
-- Accepts complete links or hostnames and normalizes the address for inspection
-- Separates scheme, credentials, hostname, port, path, query, and fragment details
-- Displays both Unicode and ASCII or punycode hostname forms
-- Checks for embedded credentials, unusual ports, risky protocols, excessive encoding, and confusing host structure
-- Finds nested URLs and common redirect parameters without following them
-- Explainable lookalike-domain indicators with a structural warning score
-- Copyable normalized addresses, hostnames, and nested destinations plus a hostname-reading guide
+**FEATURE_LIST**
 
 ## Screenshot
 
-![Suspicious Link Detector interface](./public/tool-preview.webp)
+## Usage
 
-## How to use
+**HOW_TO_LIST**
 
-1. Paste a complete link or hostname, or load one of the included examples.
-2. Confirm the normalized address and read the true hostname from right to left.
-3. Review credentials, protocol, port, path, query, Unicode or punycode form, and the structural warning score.
-4. Inspect every highlighted finding and any nested or redirect destination without opening it.
-5. Copy the relevant address details and use them with the source and context of the message before deciding what to do.
+## Browser support
 
-## Browser support and limitations
+Works with current versions of Chrome/Chromium, Firefox, and Safari.
 
-The current stable releases of Chromium, Firefox, and Safari are supported.
+**BROWSER_SUPPORT_NOTES**
 
-- Clipboard copying may require a user gesture or clipboard permission.
-- The inspector analyses URL structure and lookalike signals; it does not provide a live reputation verdict.
+## Run locally
 
-## Clone and run locally
-
-Requirements:
-
-- Git
-- Node.js 22.13.x or Node.js 24.x (recommended)
-- Corepack
+You’ll need Git, Corepack, and Node.js 22.13.x or 24.x.
 
 ```bash
 git clone https://github.com/mjibulu/suspicious-link-detector.git
@@ -47,52 +32,39 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-The development server prints the local URL to open in your browser.
+Open the local URL shown in the terminal.
 
-## Verify
-
-Fast checks:
+## Checks
 
 ```bash
 pnpm run check
-```
-
-Complete browser verification:
-
-```bash
 pnpm run verify
 ```
 
-## Build and host
+## Build
 
 ```bash
 pnpm run build
 ```
 
-Upload the contents of `dist/` to a static host. The application supports both
-root and subdirectory hosting and needs no environment variables.
+The production files are created in `dist/` and can be hosted on GitHub Pages, Netlify, Cloudflare Pages, Vercel, or any static host.
 
-The same output can be deployed with GitHub Pages, Netlify, Cloudflare Pages,
-Vercel static hosting, or an ordinary file upload.
+## Privacy
 
-## Data and network behaviour
+The app runs in your browser and does not include analytics, ads, or telemetry.
 
-The application ships without analytics or telemetry. Tool processing occurs
-in the browser, and the primary browser tests fail unexpected external
-requests. See [PRIVACY.md](./PRIVACY.md) for the storage and browser API
-inventory.
+**STORAGE_DESCRIPTION**
+
+**BROWSER_API_DESCRIPTION**
 
 ## Contributing
 
-Issues and pull requests are welcome. Read
-[CONTRIBUTING.md](./CONTRIBUTING.md) before submitting a change.
+Issues and pull requests are welcome. See the [contribution guide](./.github/CONTRIBUTING.md) before submitting changes.
 
 ## Credits
 
-Created by M. Jibulu for [eBURP](https://eburp.com/).
+Created by Mujeeb for [eBURP](https://eburp.com/).
 
 ## Licence
 
-Original code is available under the [MIT Licence](./LICENSE). Dependencies and
-assets retain their own licences; see
-[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+Licensed under the [MIT Licence](./LICENSE). Third-party dependencies keep their respective licences.

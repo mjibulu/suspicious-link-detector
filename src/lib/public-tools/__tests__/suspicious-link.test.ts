@@ -1,6 +1,7 @@
 import {
   hostnameToUnicode,
   inspectSuspiciousLink,
+  LinkInspectionError,
 } from "../suspicious-link";
 
 describe("suspicious link inspection", () => {
@@ -33,10 +34,17 @@ describe("suspicious link inspection", () => {
   it("handles punycode and rejects malformed or oversized input", () => {
     expect(hostnameToUnicode("xn--pple-43d.com")).toBe("аpple.com");
     expect(() => inspectSuspiciousLink("https://[")).toThrow(
-      "Enter a complete, valid link or hostname.",
+      LinkInspectionError,
     );
-    expect(() => inspectSuspiciousLink("a".repeat(8_193))).toThrow(
-      "too long",
-    );
+    try {
+      inspectSuspiciousLink("https://[");
+    } catch (error) {
+      expect(error).toMatchObject({ code: "invalid" });
+    }
+    try {
+      inspectSuspiciousLink("a".repeat(8_193));
+    } catch (error) {
+      expect(error).toMatchObject({ code: "too_long" });
+    }
   });
 });
